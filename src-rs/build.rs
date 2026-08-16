@@ -514,7 +514,9 @@ fn globalize_cdecl_symbols(archive: &std::path::Path, package_name: &str) {
         else {
             continue;
         };
-        *occurrences.entry(name.to_string()).or_insert(0) += 1;
+        if kind != "U" {
+            *occurrences.entry(name.to_string()).or_insert(0) += 1;
+        }
         if !in_own_member || kind != "t" || !name.starts_with('_') {
             continue;
         }
