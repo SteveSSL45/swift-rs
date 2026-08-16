@@ -504,7 +504,8 @@ fn globalize_cdecl_symbols(archive: &std::path::Path, package_name: &str) {
             let header = line.trim_end_matches(':').trim_end_matches(')');
             let member = header.rsplit('(').next().unwrap_or(header);
             if let Some(module) = member.strip_suffix(".o") {
-                in_own_member = norm(module) == pkg;
+                in_own_member =
+                    norm(module) == pkg || (pkg == "tauri" && norm(module) == "swiftrs");
                 continue;
             }
         }
