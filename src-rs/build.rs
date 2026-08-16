@@ -504,7 +504,8 @@ fn globalize_cdecl_symbols(archive: &std::path::Path, package_name: &str) {
             let header = line.trim_end_matches(':').trim_end_matches(')');
             let member = header.rsplit('(').next().unwrap_or(header);
             if let Some(module) = member.strip_suffix(".o") {
-                in_own_member = norm(module) == pkg;
+                in_own_member =
+                    norm(module) == pkg || (pkg == "tauri" && norm(module) == "swiftrs");
                 continue;
             }
         }
@@ -514,7 +515,9 @@ fn globalize_cdecl_symbols(archive: &std::path::Path, package_name: &str) {
         else {
             continue;
         };
-        *occurrences.entry(name.to_string()).or_insert(0) += 1;
+        if kind != "U" {
+            *occurrences.entry(name.to_string()).or_insert(0) += 1;
+        }
         if !in_own_member || kind != "t" || !name.starts_with('_') {
             continue;
         }
